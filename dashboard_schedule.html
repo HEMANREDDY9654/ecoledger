@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schedule Pickup | EcoLedger</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="background-mesh"></div>
+
+    <div class="app-layout">
+        <aside class="app-sidebar">
+            <div class="sidebar-header">
+                <div class="logo" style="font-size: 1.25rem;">♻️ EcoLedger</div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="dashboard.html"><span class="icon">⏱️</span> Dashboard</a></li>
+                <li><a href="dashboard_schedule.html" class="active"><span class="icon">📅</span> Schedule Pickup</a>
+                </li>
+                <li><a href="dashboard_wallet.html"><span class="icon">💰</span> Wallet</a></li>
+                <li><a href="dashboard_history.html"><span class="icon">📋</span> History <span
+                            class="badge-new">NEW</span></a>
+                </li>
+            </ul>
+        </aside>
+
+        <div class="main-content-area">
+            <header class="navbar" style="justify-content: flex-end; padding-top: 1rem; padding-bottom: 1rem;">
+                <nav>
+                    <span id="user-display-name">Household</span>
+                    <button id="logout-btn" class="btn btn-secondary"
+                        style="padding: 0.5rem 1rem; margin-left: 1rem;">Log Out</button>
+                </nav>
+            </header>
+
+            <main class="dashboard-container">
+                <div class="sidebar">
+                    <div class="card">
+                        <div class="grid-header">
+                            <h3 style="margin:0;">Schedule Pickup</h3>
+                        </div>
+                        <form id="schedule-form">
+                            <label
+                                style="display:block; margin-bottom: 0.5rem; color: var(--text-muted); font-size: 0.875rem;">Estimate
+                                Plastic Types</label>
+                            <div class="type-selector">
+                                <div class="type-card" data-type="PET">
+                                    <h4>PET</h4>
+                                    <span>Water Bottles<br>₹15/kg</span>
+                                </div>
+                                <div class="type-card" data-type="HDPE">
+                                    <h4>HDPE</h4>
+                                    <span>Milk Jugs<br>₹20/kg</span>
+                                </div>
+                                <div class="type-card" data-type="LDPE">
+                                    <h4>LDPE</h4>
+                                    <span>Bags/Wraps<br>₹10/kg</span>
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <label>Expected Weight</label>
+                                <div style="display: flex; gap: 0.5rem;">
+                                    <input type="number" id="estimated-weight" min="0.1" step="0.1" required
+                                        placeholder="e.g. 5" style="flex: 1;">
+                                    <select id="weight-unit" class="btn btn-secondary"
+                                        style="padding: 0.5rem; width: 80px;">
+                                        <option value="kg">kg</option>
+                                        <option value="g">g</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <label>Pickup Address</label>
+                                <textarea id="pickup-address" required placeholder="Enter full address and landmarks"
+                                    class="dashboard-textarea"></textarea>
+                            </div>
+
+                            <div class="input-group">
+                                <label>Pickup Date</label>
+                                <input type="date" id="pickup-date" required>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary full-width">Request Pickup</button>
+                        </form>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script type="module" src="js/supabase-config.js"></script>
+    <script type="module" src="js/dashboard.js"></script>
+</body>
+
+</html>

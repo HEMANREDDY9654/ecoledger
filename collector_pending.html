@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collector Dashboard | EcoLedger</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .dashboard-container {
+            padding: 2rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid var(--glass-border);
+            border-radius: 1rem;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            margin-bottom: 2rem;
+        }
+
+        .grid-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 1rem;
+        }
+
+        .requests-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .request-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .request-card:hover {
+            border-color: var(--primary);
+        }
+
+        .request-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .user-info h4 {
+            margin-bottom: 0.25rem;
+        }
+
+        .user-info span {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .badge.pending {
+            background: rgba(245, 158, 11, 0.2);
+            color: var(--accent);
+            border-color: rgba(245, 158, 11, 0.4);
+            margin: 0;
+            padding: 0.25rem 0.75rem;
+        }
+
+        .estimate-details {
+            margin: 1rem 0;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .action-buttons button {
+            flex: 1;
+            padding: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .btn-verify {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+
+        .btn-verify:hover {
+            background: var(--primary);
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="background-mesh"></div>
+
+    <div class="app-layout">
+        <aside class="app-sidebar">
+            <div class="sidebar-header">
+                <div class="logo" style="font-size: 1.25rem;">♻️ EcoLedger</div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="collector.html"><span class="icon">⏱️</span> Dashboard</a></li>
+                <li><a href="collector_pending.html" class="active"><span class="icon">📋</span> Pending Pickups <span
+                            class="badge-new" style="background:var(--accent)">!</span></a></li>
+                <li><a href="collector_dispatch.html"><span class="icon">🏭</span> Factory Dispatch <span
+                            class="badge-new">NEW</span></a></li>
+            </ul>
+        </aside>
+
+        <div class="main-content-area">
+            <header class="navbar" style="justify-content: flex-end; padding-top: 1rem; padding-bottom: 1rem;">
+                <nav>
+                    <span id="collector-display-name">Collector Admin</span>
+                    <button id="logout-btn" class="btn btn-secondary"
+                        style="padding: 0.5rem 1rem; margin-left: 1rem;">Log
+                        Out</button>
+                </nav>
+            </header>
+
+            <main class="dashboard-container">
+
+
+
+                <div class="card">
+                    <div class="grid-header">
+                        <h3 style="margin:0;">Pending Pickup Requests</h3>
+                        <div class="filter-group">
+                            <select class="btn btn-secondary" id="date-filter" style="padding: 0.5rem 1rem;">
+                                <option value="today">Today</option>
+                                <option value="tomorrow">Tomorrow</option>
+                                <option value="all">All Pending</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="requests-grid" id="requests-container">
+                        <!-- Example Card -->
+                        <div class="request-card">
+                            <div class="request-header">
+                                <div class="user-info">
+                                    <h4>Rahul Sharma</h4>
+                                    <span>123 Green Avenue, Sector 4</span>
+                                </div>
+                                <span class="badge pending">Today</span>
+                            </div>
+                            <div class="estimate-details">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <span>Expected Wait:</span>
+                                    <strong>5 kg</strong>
+                                </div>
+                                <div style="display: flex; justify-content: space-between;">
+                                    <span>Types:</span>
+                                    <strong>PET, HDPE</strong>
+                                </div>
+                            </div>
+                            <div class="action-buttons">
+                                <button class="btn btn-verify" onclick="openVerifyModal('req123')">Verify &
+                                    Process</button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </main>
+        </div> <!-- Close main-content-area -->
+    </div> <!-- Close app-layout -->
+
+    <!-- Verification Modal -->
+    <div id="verify-modal" class="modal hidden">
+        <div class="modal-content glass-panel">
+            <button class="close-btn" onclick="closeVerifyModal()">×</button>
+            <div class="modal-header">
+                <h2>Verify Collection</h2>
+                <p>Enter the actual weighed amounts to calculate payout.</p>
+            </div>
+            <form id="verify-form">
+                <div class="input-group">
+                    <label>PET Weight - ₹15/kg</label>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <input type="number" id="pet-weight" min="0" step="0.01" value="0" style="flex: 1;">
+                        <select id="pet-unit" class="btn btn-secondary" style="padding: 0.5rem; width: 80px;">
+                            <option value="kg">kg</option>
+                            <option value="g">g</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>HDPE Weight - ₹20/kg</label>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <input type="number" id="hdpe-weight" min="0" step="0.01" value="0" style="flex: 1;">
+                        <select id="hdpe-unit" class="btn btn-secondary" style="padding: 0.5rem; width: 80px;">
+                            <option value="kg">kg</option>
+                            <option value="g">g</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>LDPE Weight - ₹10/kg</label>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <input type="number" id="ldpe-weight" min="0" step="0.01" value="0" style="flex: 1;">
+                        <select id="ldpe-unit" class="btn btn-secondary" style="padding: 0.5rem; width: 80px;">
+                            <option value="kg">kg</option>
+                            <option value="g">g</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div
+                    style="margin: 1.5rem 0; padding: 1rem; background: rgba(16, 185, 129, 0.1); border-radius: 0.75rem; text-align: center;">
+                    <div style="font-size: 0.875rem; color: var(--text-muted);">Total Payout to Household:</div>
+                    <div style="font-size: 2rem; font-weight: 700; color: var(--primary);">₹<span
+                            id="calc-payout">0.00</span></div>
+                </div>
+
+                <p id="verify-error" class="error-msg"></p>
+                <button type="submit" class="btn btn-primary full-width">Confirm Collection & Credit Wallet</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Script references -->
+    <script type="module" src="js/supabase-config.js"></script>
+    <script type="module" src="js/collector.js"></script>
+    <script>
+        // Modal Logic
+        const verifyModal = document.getElementById('verify-modal');
+        function openVerifyModal(id) {
+            verifyModal.classList.remove('hidden');
+        }
+        function closeVerifyModal() {
+            verifyModal.classList.add('hidden');
+        }
+
+        // Simple calculator logic for UI
+        const petInput = document.getElementById('pet-weight');
+        const hdpeInput = document.getElementById('hdpe-weight');
+        const ldpeInput = document.getElementById('ldpe-weight');
+        const petUnit = document.getElementById('pet-unit');
+        const hdpeUnit = document.getElementById('hdpe-unit');
+        const ldpeUnit = document.getElementById('ldpe-unit');
+        const payoutDisplay = document.getElementById('calc-payout');
+
+        function updatePayout() {
+            let pet = parseFloat(petInput.value) || 0;
+            if (petUnit.value === 'g') pet /= 1000;
+
+            let hdpe = parseFloat(hdpeInput.value) || 0;
+            if (hdpeUnit.value === 'g') hdpe /= 1000;
+
+            let ldpe = parseFloat(ldpeInput.value) || 0;
+            if (ldpeUnit.value === 'g') ldpe /= 1000;
+
+            const total = (pet * 15) + (hdpe * 20) + (ldpe * 10);
+            payoutDisplay.textContent = total.toFixed(2);
+        }
+
+        petInput.addEventListener('input', updatePayout);
+        hdpeInput.addEventListener('input', updatePayout);
+        ldpeInput.addEventListener('input', updatePayout);
+        petUnit.addEventListener('change', updatePayout);
+        hdpeUnit.addEventListener('change', updatePayout);
+        ldpeUnit.addEventListener('change', updatePayout);
+    </script>
+</body>
+
+</html>

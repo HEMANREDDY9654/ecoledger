@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>History | EcoLedger</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="background-mesh"></div>
+
+    <div class="app-layout">
+        <aside class="app-sidebar">
+            <div class="sidebar-header">
+                <div class="logo" style="font-size: 1.25rem;">♻️ EcoLedger</div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="dashboard.html"><span class="icon">⏱️</span> Dashboard</a></li>
+                <li><a href="dashboard_schedule.html"><span class="icon">📅</span> Schedule Pickup</a></li>
+                <li><a href="dashboard_wallet.html"><span class="icon">💰</span> Wallet</a></li>
+                <li><a href="dashboard_history.html" class="active"><span class="icon">📋</span> History <span
+                            class="badge-new">NEW</span></a>
+                </li>
+            </ul>
+        </aside>
+
+        <div class="main-content-area">
+            <header class="navbar" style="justify-content: flex-end; padding-top: 1rem; padding-bottom: 1rem;">
+                <nav>
+                    <span id="user-display-name">Household</span>
+                    <button id="logout-btn" class="btn btn-secondary"
+                        style="padding: 0.5rem 1rem; margin-left: 1rem;">Log Out</button>
+                </nav>
+            </header>
+
+            <main class="dashboard-container">
+                <div class="main-content">
+                    <div class="card">
+                        <div class="grid-header">
+                            <h3 style="margin:0;">Recent Activity</h3>
+                        </div>
+                        <ul class="history-list" id="activity-list">
+                            <li class="history-item">
+                                <div>
+                                    <strong>No history yet</strong>
+                                    <p style="font-size: 0.875rem; color: var(--text-muted); margin-top: 0.25rem;">
+                                        Schedule a pickup to start earning.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script type="module" src="js/supabase-config.js"></script>
+    <script type="module" src="js/dashboard.js"></script>
+</body>
+
+</html>

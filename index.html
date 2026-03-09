@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plurality | Plastic Waste Management</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Supabase SDK -->
+    <script type="module" src="js/supabase-config.js"></script>
+    <script type="module" src="js/auth.js"></script>
+</head>
+
+<body>
+    <div class="background-mesh"></div>
+
+    <header class="navbar">
+        <div class="logo">♻️ EcoLedger</div>
+        <nav style="display: flex; align-items: center;">
+            <a href="#about"
+                style="color: var(--text-muted); text-decoration: none; margin-right: 1.5rem; transition: color 0.3s ease;">About</a>
+            <a href="#features"
+                style="color: var(--text-muted); text-decoration: none; margin-right: 2rem; transition: color 0.3s ease;">Features</a>
+            <button class="btn btn-secondary" onclick="openModal('login')" style="padding: 0.5rem 1rem;">Log In</button>
+        </nav>
+    </header>
+
+    <main class="landing-container">
+        <div class="hero-section">
+            <div class="badge">A New Way to Recycle</div>
+            <h1>Turn Your Plastic Waste Into <span>Digital Wealth</span></h1>
+            <p>Our platform brings transparency to recycling. Track your contributions, schedule pickups, get fair
+                rates, and cash out your digital wallet directly to your bank.</p>
+
+            <div class="auth-buttons">
+                <button class="btn btn-primary" onclick="openModal('register')">Get Started</button>
+            </div>
+
+            <div class="stats-row">
+                <div class="stat"><span class="highlight">2.5K+</span> Active Users</div>
+                <div class="stat"><span class="highlight">15T</span> Plastic Recycled</div>
+                <div class="stat"><span class="highlight">₹500K</span> Paid Out</div>
+            </div>
+        </div>
+
+        </div>
+
+        <section id="about" style="padding: 4rem 0; text-align: center;">
+            <div class="badge" style="margin-bottom: 1rem;">About EcoLedger</div>
+            <h2 style="font-size: 2.5rem; margin-bottom: 1.5rem;">Empowering the Circular Economy</h2>
+            <p style="max-width: 800px; margin: 0 auto; color: var(--text-muted); line-height: 1.6; font-size: 1.1rem;">
+                EcoLedger is designed to formalize the unorganized plastic waste sector. We provide a transparent
+                platform for households to schedule pickups and earn fair value for their recyclable plastics, while
+                empowering collectors with digital tools to verify and manage payouts seamlessly.
+            </p>
+        </section>
+
+        <section id="features" style="padding: 4rem 0;">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <div class="badge" style="margin-bottom: 1rem;">Core Features</div>
+                <h2 style="font-size: 2.5rem;">Why Choose EcoLedger?</h2>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+                <div class="card" style="margin-bottom:0; text-align:center;">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">💰</div>
+                    <h3 style="margin-bottom: 0.5rem;">Digital Wallet</h3>
+                    <p style="color: var(--text-muted);">Accumulate earnings securely in your digital wallet and
+                        withdraw directly to your bank when you hit your goal.</p>
+                </div>
+                <div class="card" style="margin-bottom:0; text-align:center;">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">📅</div>
+                    <h3 style="margin-bottom: 0.5rem;">Easy Scheduling</h3>
+                    <p style="color: var(--text-muted);">Request a pickup in seconds. Select your plastic types and
+                        estimate weights right from your dashboard.</p>
+                </div>
+                <div class="card" style="margin-bottom:0; text-align:center;">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">⚖️</div>
+                    <h3 style="margin-bottom: 0.5rem;">Fair Pricing</h3>
+                    <p style="color: var(--text-muted);">No more haggling with scrap dealers. We offer transparent,
+                        standardized rates for PET, HDPE, and LDPE plastics.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Auth Modal -->
+        <div id="auth-modal" class="modal hidden">
+            <div class="custom-modal-wrapper">
+                <div class="modal-content glass-panel" style="margin: 0; max-width: 450px; width: 100%;">
+                    <button class="close-btn" onclick="closeModal()">×</button>
+
+                    <div class="modal-header">
+                        <h2 id="modal-title">Welcome Back</h2>
+                        <p id="modal-subtitle">Log in to manage your digital wallet.</p>
+                    </div>
+
+                    <div class="toggle-group" id="role-toggle-group">
+                        <button class="toggle-btn active" data-role="household">Household</button>
+                        <button class="toggle-btn" data-role="community">Community</button>
+                        <button class="toggle-btn" data-role="collector">Collector</button>
+                    </div>
+
+                    <form id="auth-form">
+                        <div class="input-group" id="name-group" style="display: none;">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" placeholder="John Doe">
+                        </div>
+                        <div class="input-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" required placeholder="john@example.com">
+                        </div>
+                        <div class="input-group" id="password-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" required placeholder="••••••••">
+                        </div>
+
+                        <div id="forgot-password-link-container"
+                            style="text-align: right; margin-bottom: 1rem; margin-top: -0.5rem;">
+                            <a href="#" id="forgot-password-link"
+                                style="font-size: 0.8rem; color: var(--primary);">Forgot
+                                Password?</a>
+                        </div>
+
+                        <div class="input-group" id="reset-code-group" style="display: none;">
+                            <label for="reset-code">Reset Code</label>
+                            <input type="text" id="reset-code" placeholder="Enter 6-digit code">
+                        </div>
+                        <div class="input-group" id="new-password-group" style="display: none;">
+                            <label for="new-password">New Password</label>
+                            <input type="password" id="new-password" placeholder="••••••••">
+                        </div>
+
+                        <p id="auth-error" class="error-msg"></p>
+                        <button type="submit" class="btn btn-primary full-width" id="auth-submit-btn">Log In</button>
+                    </form>
+
+                    <!-- Google Sign-In (households only) -->
+                    <div id="google-signin-section" style="margin-top: 1rem;">
+                        <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
+                            <div style="flex: 1; height: 1px; background: rgba(255,255,255,0.15);"></div>
+                            <span style="color: var(--text-muted); font-size: 0.85rem;">or</span>
+                            <div style="flex: 1; height: 1px; background: rgba(255,255,255,0.15);"></div>
+                        </div>
+                        <button id="google-signin-btn" class="btn full-width" style="
+                            background: #fff;
+                            color: #333;
+                            border: 1px solid rgba(0,0,0,0.15);
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            gap: 0.6rem;
+                            font-weight: 500;
+                            padding: 0.7rem 1rem;
+                            border-radius: 8px;
+                            cursor: pointer;
+                            transition: background 0.2s ease, box-shadow 0.2s ease;
+                        ">
+                            <svg width="20" height="20" viewBox="0 0 48 48">
+                                <path fill="#EA4335"
+                                    d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
+                                <path fill="#4285F4"
+                                    d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" />
+                                <path fill="#FBBC05"
+                                    d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" />
+                                <path fill="#34A853"
+                                    d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" />
+                            </svg>
+                            Continue with Google
+                        </button>
+                    </div>
+
+                    <div class="modal-footer">
+                        <p id="auth-switch-text">Don't have an account? <a href="#" id="auth-switch-link">Register
+                                here</a>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="edu-guide">
+                    <div class="edu-header">
+                        <h2>♻️ Plastic Segregation Guide</h2>
+                        <p>Knowing your plastics helps maximize earnings and environmental impact. Here's your
+                            professional reference guide.</p>
+                    </div>
+
+                    <ul class="edu-list">
+                        <li class="edu-item">
+                            <div class="edu-item-icon pet">🔵</div>
+                            <div class="edu-item-body">
+                                <strong>PET — Polyethylene Terephthalate</strong>
+                                <div class="edu-detail-grid">
+                                    <span class="label">Common Items</span>
+                                    <span>Water & soda bottles, food jars</span>
+                                    <span class="label">Recycled Into</span>
+                                    <span>Fiber, new bottles, polyester</span>
+                                    <span class="label">Prep Tip</span>
+                                    <span>Rinse clean, crush to save space</span>
+                                </div>
+                                <span class="edu-rate-badge pet">₹15 / KG</span>
+                            </div>
+                        </li>
+                        <li class="edu-item">
+                            <div class="edu-item-icon hdpe">🟢</div>
+                            <div class="edu-item-body">
+                                <strong>HDPE — High-Density Polyethylene</strong>
+                                <div class="edu-detail-grid">
+                                    <span class="label">Common Items</span>
+                                    <span>Milk jugs, detergent bottles, pipes</span>
+                                    <span class="label">Recycled Into</span>
+                                    <span>Plastic lumber, drainage pipes</span>
+                                    <span class="label">Prep Tip</span>
+                                    <span>Keep caps on, rinse residue</span>
+                                </div>
+                                <span class="edu-rate-badge hdpe">₹20 / KG</span>
+                            </div>
+                        </li>
+                        <li class="edu-item">
+                            <div class="edu-item-icon ldpe">🟡</div>
+                            <div class="edu-item-body">
+                                <strong>LDPE — Low-Density Polyethylene</strong>
+                                <div class="edu-detail-grid">
+                                    <span class="label">Common Items</span>
+                                    <span>Plastic bags, shrink wrap, films</span>
+                                    <span class="label">Recycled Into</span>
+                                    <span>Composite lumber, bin liners</span>
+                                    <span class="label">Prep Tip</span>
+                                    <span>Clean, dry, bundle together</span>
+                                </div>
+                                <span class="edu-rate-badge ldpe">₹10 / KG</span>
+                            </div>
+                        </li>
+                        <li class="edu-item">
+                            <div class="edu-item-icon other">🔴</div>
+                            <div class="edu-item-body">
+                                <strong>PP & PS — Other Plastics</strong>
+                                <div class="edu-detail-grid">
+                                    <span class="label">Common Items</span>
+                                    <span>Yogurt cups, foam, bottle caps</span>
+                                    <span class="label">Recycled Into</span>
+                                    <span>Battery cases, insulation blocks</span>
+                                    <span class="label">Prep Tip</span>
+                                    <span>Separate from food waste</span>
+                                </div>
+                                <span class="edu-rate-badge other">NOT ACCEPTED</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/ui.js"></script>
+</body>
+
+</html>

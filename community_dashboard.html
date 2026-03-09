@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Dashboard | EcoLedger</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="background-mesh"></div>
+
+    <div class="app-layout">
+        <aside class="app-sidebar">
+            <div class="sidebar-header">
+                <div class="logo" style="font-size: 1.25rem;">♻️ EcoLedger</div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#overview" class="active sidebar-nav-link"><span class="icon">🏘️</span> Overview</a></li>
+                <li><a href="#schedule" class="sidebar-nav-link"><span class="icon">📅</span> Bulk Pickup</a></li>
+                <li><a href="#history" class="sidebar-nav-link"><span class="icon">📊</span> Collection Stats</a></li>
+            </ul>
+        </aside>
+
+        <div class="main-content-area">
+            <header class="navbar" style="justify-content: flex-end; padding-top: 1rem; padding-bottom: 1rem;">
+                <nav style="display:flex;align-items:center;gap:0.75rem;">
+                    <span
+                        style="background: var(--community); color: white; padding: 0.15rem 0.5rem; border-radius: 0.35rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.5px;">COMMUNITY</span>
+                    <span id="community-name-display" style="color:var(--text-muted);">Community</span>
+                    <button id="logout-btn" class="btn btn-secondary" style="padding: 0.5rem 1rem;">Log Out</button>
+                </nav>
+            </header>
+
+            <main class="dashboard-container community-accent">
+
+                <!-- ============ SECTION: OVERVIEW ============ -->
+                <section id="overview" class="dashboard-section">
+                    <div class="section-title">
+                        <span class="section-icon">🏘️</span>
+                        <div>
+                            <h2>Welcome, <span id="community-welcome-name"
+                                    style="color: var(--community);">Community</span></h2>
+                            <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.25rem;">Manage your
+                                apartment or society's plastic recycling program.</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card-grid">
+                        <div class="stat-block">
+                            <div class="stat-value" id="community-total-collected">0 <span>kg</span></div>
+                            <div class="stat-label" style="color: var(--community);">Total Collected</div>
+                        </div>
+                        <div class="stat-block">
+                            <div class="stat-value" id="community-this-month">0 <span>kg</span></div>
+                            <div class="stat-label" style="color: var(--secondary);">This Month</div>
+                        </div>
+                        <div class="stat-block">
+                            <div class="stat-value" id="community-earnings">₹<span>0</span></div>
+                            <div class="stat-label" style="color: var(--primary);">Total Earnings</div>
+                        </div>
+                        <div class="stat-block">
+                            <div class="stat-value" id="resident-count" style="color: var(--community);">0</div>
+                            <div class="stat-label">Residents</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============ SECTION: BULK PICKUP ============ -->
+                <section id="schedule" class="dashboard-section">
+                    <div class="section-title">
+                        <span class="section-icon">📅</span>
+                        <h2>Schedule Bulk Pickup</h2>
+                    </div>
+                    <div class="card">
+                        <form id="community-schedule-form">
+                            <label class="form-label">Select Plastic Types</label>
+                            <div class="type-selector">
+                                <div class="type-card" data-type="PET">
+                                    <h4>🔵 PET</h4>
+                                    <span>Water Bottles<br><strong>₹15/kg</strong></span>
+                                </div>
+                                <div class="type-card" data-type="HDPE">
+                                    <h4>🟢 HDPE</h4>
+                                    <span>Milk Jugs<br><strong>₹20/kg</strong></span>
+                                </div>
+                                <div class="type-card" data-type="LDPE">
+                                    <h4>🟡 LDPE</h4>
+                                    <span>Bags/Wraps<br><strong>₹10/kg</strong></span>
+                                </div>
+                            </div>
+
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                                <div class="input-group">
+                                    <label>Estimated Bulk Weight</label>
+                                    <div style="display: flex; gap: 0.5rem;">
+                                        <input type="number" id="bulk-weight" min="1" step="0.5" required
+                                            placeholder="e.g. 50" style="flex: 1;">
+                                        <select id="bulk-weight-unit" class="btn btn-secondary"
+                                            style="padding: 0.5rem; width: 80px;">
+                                            <option value="kg">kg</option>
+                                            <option value="g">g</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="input-group">
+                                    <label>Preferred Pickup Date</label>
+                                    <input type="date" id="community-pickup-date" required>
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <label>Community Address</label>
+                                <textarea id="community-address" required
+                                    placeholder="Enter full apartment/society address with landmarks"
+                                    class="dashboard-textarea"></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary full-width"
+                                style="padding: 1rem; font-size: 1.05rem;">🏘️ Request Bulk Pickup</button>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- ============ SECTION: COLLECTION STATS ============ -->
+                <section id="history" class="dashboard-section">
+                    <div class="section-title">
+                        <span class="section-icon">📊</span>
+                        <h2>Recent Collections</h2>
+                    </div>
+                    <div class="card">
+                        <ul class="history-list" id="community-activity-list">
+                            <li class="history-item">
+                                <div>
+                                    <strong>No collections yet</strong>
+                                    <p style="font-size: 0.875rem; color: var(--text-muted); margin-top: 0.25rem;">
+                                        Schedule a bulk pickup to start tracking your community's impact.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <script type="module" src="js/supabase-config.js"></script>
+    <script type="module" src="js/community.js"></script>
+    <script>
+        // Smooth scroll sidebar navigation
+        document.querySelectorAll('.sidebar-nav-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const target = document.querySelector(link.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                document.querySelectorAll('.sidebar-nav-link').forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+            });
+        });
+    </script>
+</body>
+
+</html>
